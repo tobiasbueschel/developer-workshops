@@ -1,0 +1,19 @@
+---
+description: Workshops content model, filesystem layout, slide splitting rules
+globs:
+  - workshops/**
+  - src/lib/workshops.ts
+  - src/lib/slides.ts
+  - src/app/workshops/**
+alwaysApply: false
+---
+
+- Layout: `workshops/<id>/README.md`; assets alongside.
+- Frontmatter: `title`, `description` optional; derive defaults from first heading/paragraph.
+- Server-only: All FS reads in `src/lib/workshops.ts` (`server-only`). Clients fetch via API.
+- Slides: Primary delimiter `---`; fallback to H1/H2; keep `splitSlides(...)` authoritative.
+- Listing: `listWorkshops()` sorts by `id`. Keep future fields additive and optional.
+
+@src/lib/workshops.ts
+@src/lib/slides.ts
+@workshops/\*\*

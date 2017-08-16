@@ -1,0 +1,19 @@
+---
+description: UI/UX standards, theming, motion, and accessibility
+globs:
+  - src/components/**
+  - src/app/**
+alwaysApply: false
+---
+
+- Tailwind 4 utilities + `ui/*` primitives.
+- Theming via `next-themes`; looks good in light/dark.
+- Motion with Framer Motion; subtle, performant.
+- Accessibility: keyboard, focus-visible, semantic labels, WCAG AA contrast.
+- Responsive: mobile-first; avoid horizontal scroll in slides.
+- Markdown: prefer `prose` classes.
+- Prefer shadcn/ui primitives where helpful (e.g., `Button`, `Card`, `ScrollArea`). You shouldn't have to modify anything under `@src/components/ui/**` as we install these dependencies insteaad.
+
+@src/components/ui/**
+@src/components/theme/**
+@src/components/presentation/\*\*

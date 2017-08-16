@@ -1,0 +1,15 @@
+---
+description: API route handlers, validation, and server-only data access patterns
+globs:
+alwaysApply: true
+---
+
+- Route handlers in `src/app/api/**/route.ts`; export HTTP verb functions.
+- Validate with `zod`; return `NextResponse.json(data, { status })`.
+- Server-only modules marked `server-only`; no Node APIs in client.
+- Caching: default static/SSR; add `dynamic = "force-dynamic"` only when needed (e.g., live FS reads).
+- Types: Export response types for client usage.
+- Errors: 404 for missing workshops; early returns.
+
+@src/app/api/workshops/route.ts
+@src/app/api/workshops/[id]/route.ts

@@ -1,0 +1,17 @@
+---
+description: Agent-requested rule – propose rule updates and keep standards fresh
+globs:
+alwaysApply: false
+---
+
+- When you observe recurring patterns, friction, or new decisions, propose a small update to `.cursor/rules` using the chat. Keep proposals incremental and scoped.
+- If a new file pattern or directory is introduced, add/adjust `globs` to the most relevant rule.
+- Prefer editing an existing rule over creating a new one unless the scope is clearly distinct.
+- Ensure rules are concise, actionable, and MECE. Remove obsolete bullets when deprecating behavior.
+- Include concrete references in proposals using `@src/...` or `@workshops/**`.
+- After acceptance, apply the edit and reference the change in the relevant spec (if any).
+
+Hint: Use `/Generate Cursor Rules` to bootstrap new rules when standards emerge.
+
+References:
+`https://docs.cursor.com/en/context/rules`

@@ -1,0 +1,16 @@
+---
+description: Markdown rendering (Streamdown) and interactive components (code, embeds)
+globs:
+  - src/components/presentation/**
+  - src/components/ui/**
+alwaysApply: false
+---
+
+- Renderer: `streamdown` with Tailwind prose; keep custom `img`/`a` mappings.
+- Code blocks: Use `CodeRunner` in Workers (JS via Worker, Python via Pyodide); provide Run/Stop/Clear; never `eval` on main thread.
+- Fences → components: map `js`, `ts`, `tsx`, `python` fences (with optional `run`) to `CodeRunner`.
+- Highlighting: Prefer `streamdown`/Shiki; theme-aware.
+- Accessibility: Keyboard operability and sufficient contrast.
+
+@src/components/presentation/PresentationViewer.tsx
+@src/components/presentation/\*\*

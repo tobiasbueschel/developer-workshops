@@ -1,0 +1,19 @@
+---
+description: Next.js 15 + React 19 standards (App Router, server-first, actions)
+globs:
+  - src/app/**
+  - next.config.ts
+  - tsconfig.json
+alwaysApply: false
+---
+
+- App Router; default to RSC. Add `"use client"` only when needed.
+- Use route handlers and server actions; type input/output.
+- Validate with `zod`; respond via `NextResponse.json(data, { status })`.
+- FS access only on server; mark such modules with `server-only`.
+- Prefer static/SSR with revalidation; use `dynamic` only when necessary.
+- Use Metadata API for SEO; avoid large client bundles.
+
+@src/app/api/**/route.ts
+@src/app/**
+@next.config.ts

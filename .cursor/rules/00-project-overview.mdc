@@ -1,0 +1,19 @@
+---
+description: Project overview and guardrails for Awesome Workshops
+globs:
+alwaysApply: true
+---
+
+- Project: Next.js site listing workshops; click opens slide presentation.
+- Stack: Next.js 15, React 19, TypeScript 5, Tailwind 4, ESLint 9. Turbopack.
+- Content: `workshops/<id>/README.md` with gray-matter frontmatter (`title`, `description`).
+- Rendering: `src/components/presentation/PresentationViewer.tsx` uses `streamdown`; split slides on `---` (fallback H1/H2).
+- Server-only FS: parsing and reading in `src/lib/workshops.ts` (use `server-only`).
+- Interactivity: Code runs in sandbox (Web Worker for JS, Pyodide for Python). Never use `eval` on the main thread.
+- API: `/api/workshops` routes return JSON with explicit status codes.
+
+@src/app/page.tsx
+@src/app/workshops/[id]/page.tsx
+@src/components/presentation/PresentationViewer.tsx
+@src/lib/workshops.ts
+@src/lib/slides.ts
